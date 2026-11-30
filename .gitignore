@@ -28,7 +28,6 @@ dist/
 build/
 .lo_reconcile_*/
 .DS_Store
-.claude/
 *.xlsx
 temporal/
 node_modules/

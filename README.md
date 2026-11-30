@@ -1,85 +1,97 @@
-# MRI-LMICs Survey: Reproducible Review Analyses
+# Deep Learning Super-Resolution for MRI in Low- and Middle-Income Countries: A Scoping Review
 
-Code and public, aggregate data for *Deep Learning Super-Resolution for MRI: Technical Advances and Translational Potential for Low-Resource Settings*.
+Reproducible analysis code, public evidence tables, and publication figures for our scoping review of deep-learning MRI super-resolution and enhancement studies (2020–2025).
 
-The final analytic corpus contains **45 eligible studies**. All 11 authors independently scored the same 48 candidate records; three records were subsequently excluded from the scientific synthesis after title/DOI and eligibility adjudication. Reliability estimates use the full 48-record scoring exercise; substantive analyses use the final 45 eligible studies.
+## Summary
 
-## Reproduce the analysis
+| Metric | Value |
+|---|---|
+| Included studies (final corpus) | **45** (24 strict SR-primary; 183 screened, 48 scored by 11 authors) |
+| Top architecture / application | CNN (**22/45**) · Brain MRI (**22/45**) |
+| Reported PSNR / SSIM medians | **34.71 dB** (n = 18) · **0.9045** (n = 18); **9/20** paired/reference-eligible |
+| LMIC Relevance Level 5 | **23/45 (51.1%)** (21 LMIC coauthorship [1 corroborated LMIC data], 2 portable HIC, 0 LMIC data alone) |
+| Translational Readiness (TR) | Mean **1.20/5** (median 1): Low-Field 3/45, Open Science 4/45, Clinical Eval 19/45, Hardware 0/45, Data Diversity 28/45 |
+| Inter-rater agreement (48 records, 11 authors) | **Fleiss' kappa**: 0.505 (LMIC), 0.223 (TR); linear/quadratic **weighted multi-rater kappa**: 0.528/0.544 (LMIC), 0.393/0.559 (TR); **ICC**(2,1)/ICC(2,k): 0.553/0.932 (LMIC), 0.570/0.936 (TR) |
+| LMIC–TR association (n = 45) | Spearman ρ = −0.258 (permutation p = 0.0874; 95% CI [−0.542, 0.046]) |
 
-Use Python 3.11 or later. The local pipeline finalizes the DOI-keyed corpus, rebuilds analysis tables and figures, validates public exports, and runs the test suite. A private ratings workbook is optional; when supplied, it is read in place and only aggregate agreement outputs are written.
+## Quick Reproduction
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/analysis/run_full_reproducibility_pipeline.ps1 -RunDate 20260922 -PrivateRatingsXlsx C:\private\RECEIVED_SCORES.xlsx
+Requires **Python ≥ 3.11**.
+
+```bash
+pip install -r requirements-reproducible-review.txt
+python scripts/figures/generate_all_figures.py
+python scripts/analysis/verify_reproducibility.py
+pytest -q
 ```
 
-Without `-PrivateRatingsXlsx`, public analyses and figures are regenerated without recalculating reviewer-agreement outputs. The pipeline uses local inputs and cached evidence; it does not publish to GitHub or call external APIs.
-
-With the private workbook, the runner validates all 48 records against canonical titles and score ranges. It calculates Fleiss' kappa, ordinal-weighted multi-rater agreement, ICC, and the aggregate-only reviewer-score figure on all 48 scored records; the reviewer-median Spearman sensitivity is restricted to the 45 studies retained in the scientific corpus. Individual ratings and reviewer identities are never copied into the repository.
-
-## Corpus and scope
-
-- The search identified 183 records; 56 have structured extraction records.
-- Eight records were excluded before the all-author scoring form and three were excluded during final eligibility reconciliation, leaving 45 included studies. The available source records do not support reconstructing stage-specific reasons for the other 127 identified records; these are not assigned invented title/abstract or full-text exclusion stages.
-- `data/included_study_order.csv` defines the canonical contiguous Paper_IDs 1–45 by DOI and title.
-- `data/reviewer_scoring_order.csv` preserves the separate 1–48 scoring-form order and maps each form record to its final eligibility and, when included, canonical Paper_ID.
-- `data/post_extraction_exclusions.csv` records all 11 documented exclusions and the available reason/evidence.
-- `data/field_characterization_evidence.csv` and `data/dataset_characterization_evidence.csv` preserve article-linked field, dataset, resolution, pairing, and ground-truth evidence.
-- `data/primary_sr_scope_evidence.csv` defines the reviewer-requested primary-SR sensitivities: strict primary SR, n=24; pure SR or SR plus denoising, n=22.
-
-The exclusion record identifies four exclusions as not MRI modality, three as review/survey, three as duplicate records/reports, and one as lacking an AI/deep-learning method. The three post-scoring cases are documented individually, including the retained peer-reviewed LowGAN article, the generic natural-image enhancement study without an MRI experiment, and the FouSR study whose Methods state that it does not use deep learning.
-
-## Agreement and association
-
-Standard nominal multi-rater Fleiss' kappa is the primary agreement statistic. All 11 authors scored both scales on the 48-record form; agreement calculations use all 48 scored records, including the three later excluded from the scientific synthesis. This preserves the inter-rater estimand for the task the authors completed. Study-level scientific analyses use the separate 45-study eligible corpus.
-
-| Scale | Scored form records | Fleiss' kappa |
-|---|---:|---:|
-| LMIC Relevance Score | 48 | 0.505 |
-| Translational Readiness Score | 48 | 0.223 |
-
-Ordinal-weighted generalized multi-rater kappa and ICC are supplementary; neither replaces the prespecified Fleiss statistic. For the 48 scored records, linear/quadratic weighted multi-rater kappa estimates are 0.528/0.544 for LMIC relevance and 0.393/0.559 for TR. Two-way random-effects absolute-agreement ICC(2,1) is 0.553 for LMIC and 0.570 for TR; ICC(2,k), for the mean of 11 raters, is 0.932 and 0.936, respectively. ICC treats these ordinal categories as equally spaced and should be interpreted alongside kappa.
-
-The canonical study-level LMIC–TR Spearman analysis uses the [publication-verified LMIC extraction](docs/LMIC_LEVEL5_EVIDENCE.md) and evidence-coded TR: n=45, ρ=−0.258, two-sided 10,000-permutation p=0.0874, bootstrap 95% CI [−0.542, 0.046]. A separate sensitivity using the per-study median of the 11 authors' scores is n=45, ρ=−0.328, p=0.0297, 95% CI [−0.601, −0.024]. Both point estimates are negative, but the extraction-derived interval includes zero; the sensitivity is not independent validation.
-
-The five evidence-coded TR criterion counts are: low-field domain 3/45, open science 4/45, clinical evaluation 19/45, explicit inference-hardware requirements 0/45, and data diversity 28/45. Mean TR is 1.20/5 (median 1). This is a measure of reported evidence against the specified rubric, not clinical effectiveness.
-
-The three alternative TR weighting schemes produced mean scores of 1.35, 1.18, and 1.33 versus 1.20 under equal weights. Study-score rank correlations ranged from 0.942 to 1.000. The 2:2:2:1:2 scheme preserved all ranks because Hardware Awareness was 0/45, although the rescaled scores differed. See the weighting table for the LMIC–TR estimates under each scheme.
-
-Field-strength categories use reported numeric strengths: ultra-low `<0.05 T`, low-field `0.05-0.5 T`, intermediate `>0.5-<1.5 T`, standard `1.5-3 T`, and high-field `>3 T`. A generic “low-field” label without a numeric tesla value is kept separate as threshold-unspecified; multi-bin studies are labeled mixed. This general descriptive taxonomy is distinct from the TR criterion (`<=64 mT`); input and target field strengths are characterized separately.
-
-## Selected descriptive results
-
-| Measure | Current result |
-|---|---:|
-| Included studies | 45 |
-| Brain MRI application | 22/45 |
-| CNN architecture | 22/45 |
-| Studies reporting parseable PSNR | 18/45 |
-| Studies reporting parseable SSIM | 18/45 |
-| Median PSNR | 34.710 dB |
-| Median SSIM | 0.9045 |
-| Mean quality score | 4.133/9 (sample SD 1.198) |
-| Metric-reporting studies meeting the paired/reference evidence rule | 9/20 |
-| LMIC Relevance Level 5 | 23/45 |
-| Public source code | 4/45 |
-| Code available upon request | 2/45 |
-
-The supplementary constrained Random Forest has mean held-out MAE 0.924 and mean held-out R² −0.430 (SD 1.367) across 50 repeated 5-fold splits. The mean-baseline MAE is 0.932; the forest has lower MAE in 33/50 paired splits. The small difference and negative mean held-out R² do not support a predictive claim. The model predicts the author-developed rubric, not an external clinical endpoint, and some inputs overlap with the evidence used to construct the label. See `tables/analysis_random_forest_robustness_summary.csv`.
-
-The primary temporal analysis covers full years 2020–2024 (n=43); the two 2025 records are shown separately as preliminary and incomplete.
-
-## Scientometric export
-
-`tables/mri_scientometric_results.csv` is aligned to the final 45-study DOI/title contract. Its source-coverage companion refers to the earlier API acquisition over the 48-record scoring form, not a newly queried 45-study run; this distinction is recorded in `tables/mri_scientometric_export_manifest.json`. The flat export can be re-aligned without network access:
+On Windows, the complete pipeline (analysis promotion, tables, figures, manifest verification, and tests) also runs via:
 
 ```powershell
-py -3.12 scripts/analysis/align_mri_scientometric_export.py
+powershell -ExecutionPolicy Bypass -File scripts/analysis/run_full_reproducibility_pipeline.ps1
 ```
 
-## Privacy and outputs
+> **Privacy:** Individual author rating sheets remain private and are excluded from this repository. Public outputs are strictly **aggregate-only** (pinned in `data/public_release_manifest.json`). Full methodology and provenance notes live in [`docs/`](docs/).
 
-Reviewer names, assignments, individual ratings, private workbooks, and API credentials are excluded. Agreement runners read the private workbook externally, validate its complete form order, and write aggregate outputs only. Public-release hashes are recorded in `data/public_release_manifest.json`. The full pipeline runs the reproducibility verifier and privacy tests.
+## Main Figures
 
-Figures are generated under `figures/main/` and `figures/supplementary/`. Supplementary Figure 3 displays only aggregate score counts by paper and score category; it contains no individual ratings or reviewer identities.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig1_year_distribution.png"><img src="figures/main/png/fig1_year_distribution.png" alt="Figure 1: Publication trends 2020–2025" width="100%"/></a><br/>
+      <b>Figure 1.</b> Publication trends (2020–2025) · <a href="figures/main/pdf/fig1_year_distribution.pdf">PDF</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig2_architecture_distribution.png"><img src="figures/main/png/fig2_architecture_distribution.png" alt="Figure 2: AI architecture distribution" width="100%"/></a><br/>
+      <b>Figure 2.</b> AI architecture distribution · <a href="figures/main/pdf/fig2_architecture_distribution.pdf">PDF</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig3_performance_comparison.png"><img src="figures/main/png/fig3_performance_comparison.png" alt="Figure 3: PSNR and SSIM performance comparison" width="100%"/></a><br/>
+      <b>Figure 3.</b> Reported PSNR and SSIM metrics · <a href="figures/main/pdf/fig3_performance_comparison.pdf">PDF</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig4_lmic_translational_gap.png"><img src="figures/main/png/fig4_lmic_translational_gap.png" alt="Figure 4: LMIC relevance and translational gap" width="100%"/></a><br/>
+      <b>Figure 4.</b> LMIC relevance &amp; translational readiness · <a href="figures/main/pdf/fig4_lmic_translational_gap.pdf">PDF</a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig5_field_strength_application.png"><img src="figures/main/png/fig5_field_strength_application.png" alt="Figure 5: Field strength by application area" width="100%"/></a><br/>
+      <b>Figure 5.</b> Application area by field strength &amp; LMIC score · <a href="figures/main/pdf/fig5_field_strength_application.pdf">PDF</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="figures/main/png/fig6_translational_roadmap.png"><img src="figures/main/png/fig6_translational_roadmap.png" alt="Figure 6: Translational roadmap" width="100%"/></a><br/>
+      <b>Figure 6.</b> Translational roadmap for LMIC deployment · <a href="figures/main/pdf/fig6_translational_roadmap.pdf">PDF</a>
+    </td>
+  </tr>
+</table>
 
-For definitions and interpretation see `docs/STATISTICAL_METHODS.md`; implementation and source details are in `docs/REPRODUCIBLE_REVIEW_ANALYSIS.md`.
+## Supplementary Figures
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="figures/supplementary/png/figS1_temporal_trends.png"><img src="figures/supplementary/png/figS1_temporal_trends.png" alt="Supplementary Figure 1: Temporal trends" width="100%"/></a><br/>
+      <b>Supp. Fig. 1.</b> Temporal trends (2020–2025) · <a href="figures/supplementary/pdf/figS1_temporal_trends.pdf">PDF</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="figures/supplementary/png/figS2_prisma_flow.png"><img src="figures/supplementary/png/figS2_prisma_flow.png" alt="Supplementary Figure 2: Study-selection flow" width="100%"/></a><br/>
+      <b>Supp. Fig. 2.</b> Study-selection flow (PRISMA-ScR) · <a href="figures/supplementary/pdf/figS2_prisma_flow.pdf">PDF</a>
+    </td>
+    <td align="center" width="33%">
+      <a href="figures/supplementary/png/figS3_reviewer_score_distributions.png"><img src="figures/supplementary/png/figS3_reviewer_score_distributions.png" alt="Supplementary Figure 3: Aggregate reviewer score distributions" width="100%"/></a><br/>
+      <b>Supp. Fig. 3.</b> Aggregate reviewer score distributions (n = 48) · <a href="figures/supplementary/pdf/figS3_reviewer_score_distributions.pdf">PDF</a>
+    </td>
+  </tr>
+</table>
+
+## Repository Structure
+
+- [`data/`](data/): Anonymized 45-study corpus, 48-record scoring order, evidence tables, and SHA-256 manifest.
+- [`scripts/`](scripts/): Analysis, statistical, table, and figure generation scripts.
+- [`tables/`](tables/): Reconciled descriptive, sensitivity, and reliability summary CSVs.
+- [`figures/`](figures/): Publication-ready main (`main/`) and supplementary (`supplementary/`) PNG and PDF figures.
+- [`tests/`](tests/): Automated reproducibility, privacy, and figure-layout verification suite.
+- [`docs/`](docs/): Detailed statistical methods and Level 5 audit documentation.
