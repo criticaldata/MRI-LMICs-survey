@@ -41,7 +41,7 @@ SCORE_LABELS = {
     2: "Low",
     3: "Moderate",
     4: "High",
-    5: "Direct LMIC\napplication",
+    5: "Highest relevance",
 }
 
 
@@ -94,10 +94,10 @@ def create_fig4():
     ax_b = fig.add_subplot(gs[0, 1])
 
     indicators = {
-        "Low-field\nMentioned": "Low_Field_Norm",
-        "Resource\nAddressed": "Resource_Constraints_Norm",
-        "Code\nAvailable": "Code_Available_Norm",
-        "Clinical\nValidation": "Clinical_Validation_Norm",
+        "Low-field mention": "Low_Field_Norm",
+        "Resources": "Resource_Constraints_Norm",
+        "Public code": "Code_Available_Norm",
+        "Clinical eval.": "Clinical_Validation_Norm",
     }
     indicator_colors = ["#2E86AB", "#A23B72", "#F18F01", "#44BBA4"]
 
@@ -126,12 +126,13 @@ def create_fig4():
     ax_b.set_ylabel("% of Papers", fontsize=10)
     panel_title(ax_b, "B.  Accessibility Indicators by LMIC Score",
                 "Percentage of papers meeting each criterion within score group")
-    ax_b.legend(fontsize=7, ncol=2, loc="upper right", frameon=True,
-                fancybox=True, edgecolor="#ddd")
+    ax_b.legend(fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.01),
+                frameon=True, fancybox=True, edgecolor="#ddd",
+                columnspacing=0.9, handlelength=1.2)
     ax_b.spines["top"].set_visible(False)
     ax_b.spines["right"].set_visible(False)
     ax_b.tick_params(length=0)
-    ax_b.set_ylim(0, 115)
+    ax_b.set_ylim(0, 120)
     ax_b.grid(axis="y", linestyle="--", alpha=0.2)
 
     # ========================

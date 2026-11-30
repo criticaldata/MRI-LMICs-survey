@@ -107,18 +107,18 @@ def build_selection_flow(root: Path) -> tuple[list[dict[str, object]], list[tupl
             "label": f"Scored independently\nby all 11 reviewers\n(n = {len(form)})",
         },
         {
-            "x": 0.5,
-            "y": 0.205,
-            "width": 0.68,
-            "height": 0.19,
+            "x": 0.26,
+            "y": 0.145,
+            "width": 0.58,
+            "height": 0.205,
             "label": f"Excluded during eligibility\nreconciliation after scoring (n = {len(post_scoring)})\n"
             f"{post_counts['Duplicate']} duplicate preprint\n"
             f"{post_counts['Not MRI modality']} paper without MRI experiment\n"
             f"{post_counts['No AI/DL method']} method without AI/deep learning",
         },
-        {"x": 0.5, "y": -0.005, "width": 0.58, "height": 0.11, "label": f"Final analytical corpus\n(n = {len(included)})"},
+        {"x": 0.87, "y": 0.145, "width": 0.50, "height": 0.15, "label": f"Final analytical corpus\n(n = {len(included)})"},
     ]
-    edges = [(0, 1), (0, 2), (2, 3), (2, 4), (4, 5), (5, 6)]
+    edges = [(0, 1), (0, 2), (2, 3), (2, 4), (4, 5), (4, 6)]
     footnote = (
         "The archived export has no reliable stage label for 127 records; disposition is recoverable for 56.\n"
         "Screening stage is not inferred."
@@ -188,32 +188,11 @@ def create_figS2():
             )
 
     # Unknown-disposition records are a terminal branch. Recoverable records
-    # split into pre-scoring exclusions and the 48 records scored by all authors.
+    # split into pre-scoring exclusions and the 48 records scored by all authors;
+    # the 48 scored records split into post-scoring exclusions and final corpus.
     draw_branch(0, (1, 2), split_y=0.865)
     draw_branch(2, (3, 4), split_y=0.64)
-    for source, target in edges[4:]:
-        from_node, to_node = nodes[source], nodes[target]
-        start = (
-            float(from_node["x"]),
-            float(from_node["y"]) - float(from_node["height"]) / 2 - 0.012,
-        )
-        end = (
-            float(to_node["x"]),
-            float(to_node["y"]) + float(to_node["height"]) / 2 + 0.014,
-        )
-        ax.annotate(
-            "",
-            xy=end,
-            xytext=start,
-            arrowprops={
-                "arrowstyle": "-|>",
-                "color": "#56758A",
-                "lw": 1.5,
-                "mutation_scale": 12,
-                "shrinkA": 0,
-                "shrinkB": 0,
-            },
-        )
+    draw_branch(4, (5, 6), split_y=0.31)
     ax.text(
         0.5,
         -0.15,

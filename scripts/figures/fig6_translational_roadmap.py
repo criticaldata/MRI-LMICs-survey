@@ -81,6 +81,11 @@ def create_fig6():
             "Clinical task and reader evaluation",
         ], "#F8F1DE"
     )
+    ax.text(
+        0.5, 0.465,
+        "Proposed research agenda — not empirically validated clinical readiness",
+        ha="center", va="center", fontsize=11, fontweight="bold", color="#5B3E6A",
+    )
     _card(
         ax, 0.04, 0.12, 0.29, 0.29, "Technical priorities",
         ["Top priority: cross-field\n   domain adaptation", "External scanner/vendor validation", "Resource-aware model design"],
@@ -93,7 +98,11 @@ def create_fig6():
     )
     _card(
         ax, 0.66, 0.12, 0.30, 0.29, "Implementation",
-        ["Open code and model weights", "Federated learning depends on\n   local connectivity and governance", "Site-specific cost/workflow studies"],
+        [
+            "Open code and model weights",
+            "Federated learning only where local\n   connectivity, data governance, and\n   institutional implementation\n   constraints permit",
+            "Site-specific cost/workflow studies",
+        ],
         "#F1EAF8"
     )
     for x0, x1 in [(0.31, 0.365), (0.635, 0.69)]:

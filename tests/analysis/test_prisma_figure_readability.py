@@ -36,7 +36,7 @@ def assert_text_contained(text, bounds, renderer):
 
 def test_pre_scoring_exclusions_and_scored_records_are_sibling_outcomes():
     _, edges, _ = build_selection_flow(REPO)
-    assert edges == [(0, 1), (0, 2), (2, 3), (2, 4), (4, 5), (5, 6)]
+    assert edges == [(0, 1), (0, 2), (2, 3), (2, 4), (4, 5), (4, 6)]
 
 
 @pytest.mark.parametrize("font_family", ["DejaVu Sans", "DejaVu Serif"])

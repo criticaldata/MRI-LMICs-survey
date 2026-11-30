@@ -48,7 +48,7 @@ def _panel(ax, counts, categories, label, kappa, observed, *, show_y):
     ax.set_xticklabels(categories, fontweight="bold")
     ax.set_xlabel("Assigned score", fontweight="bold")
     ax.set_yticks(np.arange(counts.shape[0]))
-    ax.set_yticklabels([f"P{i:02d}" for i in range(1, counts.shape[0] + 1)], fontsize=6.4)
+    ax.set_yticklabels([f"P{i:02d}" for i in range(1, counts.shape[0] + 1)], fontsize=7.2)
     ax.set_ylabel("Scoring form ID" if show_y else "")
     ax.set_title(f"{label}\nFleiss' $\\kappa$ = {kappa:.3f}; observed agreement = {observed:.3f}",
                  fontsize=11, fontweight="bold", pad=13)
@@ -56,7 +56,7 @@ def _panel(ax, counts, categories, label, kappa, observed, *, show_y):
     for row in range(counts.shape[0]):
         for column in range(counts.shape[1]):
             value = int(counts[row, column])
-            ax.text(column, row, str(value), ha="center", va="center", fontsize=6.2,
+            ax.text(column, row, str(value), ha="center", va="center", fontsize=7.2,
                     color="white" if value >= 7 else "#193548")
     colorbar = ax.figure.colorbar(image, ax=ax, fraction=0.036, pad=0.025)
     colorbar.set_label("Number of reviewers", fontsize=8.5)
